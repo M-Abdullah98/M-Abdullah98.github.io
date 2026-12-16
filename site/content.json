@@ -1,0 +1,577 @@
+{
+ "owner": "M-Abdullah98",
+ "fetchedAt": "2026-12-16T19:49:52.092Z",
+ "about": {
+  "repo": "M-Abdullah98",
+  "lines": [
+   "# Muhammad Abdullah",
+   "",
+   "BS Computer Science student (3rd Semester) at NUST Balochistan Campus, focusing on Systems Programming in C++, Data Structures & Algorithms, and Cybersecurity.",
+   "",
+   "NUST Balochistan Campus · 3rd Semester · C++17 · Python · Cybersecurity",
+   "",
+   "[Email](mailto:muhammadabdullah9745@gmail.com)",
+   "[GitHub](https://github.com/M-Abdullah98)",
+   "[Digital Twin Lab](https://github.com/M-Abdullah98/Digital-Twin-Lab-Qt6-simulator)"
+  ]
+ },
+ "projects": [
+  {
+   "repo": "digital-twin-lab-qt6-simulator",
+   "url": "https://github.com/M-Abdullah98/Digital-Twin-Lab-Qt6-simulator",
+   "description": "A C++17 / Qt 6 desktop application simulating autonomous drones and environmental sensor telemetry across 7 OOP modules.",
+   "tag": "Systems · C++17 / Qt 6",
+   "stars": 0,
+   "language": "C++",
+   "pushed": "2026-10-27",
+   "forks": 0,
+   "watchers": 0,
+   "issues": 0,
+   "license": null,
+   "created": "2026-10-27",
+   "branch": "main",
+   "commits": 3,
+   "files": 49,
+   "counts": {},
+   "github": "https://github.com/M-Abdullah98/Digital-Twin-Lab-Qt6-simulator",
+   "stack": [
+    "C++17",
+    "Qt 6",
+    "CMake",
+    "Ninja",
+    "OOP Architecture",
+    "Git"
+   ],
+   "images": [
+    {
+     "file": "shots/digital-twin-architecture.svg",
+     "source": "shots/digital-twin-architecture.svg",
+     "alt": "Digital-Twin-Lab-Qt6-simulator screenshot 1",
+     "xray": false
+    },
+    {
+     "file": "shots/digital-twin-telemetry.svg",
+     "source": "shots/digital-twin-telemetry.svg",
+     "alt": "Digital-Twin-Lab-Qt6-simulator screenshot 2",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Digital-Twin-Lab-Qt6-simulator",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### A C++17 / Qt 6 desktop application simulating autonomous drones and environmental sensor telemetry across 7 OOP modules.",
+    "",
+    "Built incrementally across seven decoupled modules: core value primitives",
+    "(Battery, Coordinate, TelemetryData), polymorphic DigitalObject -> Device ->",
+    "Drone -> SurveillanceDrone and Sensor -> EnvironmentalSensor ->",
+    "ClimateSensor hierarchies, SimulationEngine, dedicated controllers, custom",
+    "domain exceptions, a 6-view Qt 6 Widgets GUI configured with CMake + Ninja,",
+    "and versioned DataManager serialization.",
+    "",
+    "Built with C++17 · Qt 6 · CMake · Ninja · OOP Architecture · Git",
+    "",
+    "\u0001IMG1\u0001",
+    "",
+    "[Visit](https://github.com/M-Abdullah98/Digital-Twin-Lab-Qt6-simulator)"
+   ]
+  }
+ ],
+ "palettes": [
+  {
+   "name": "Blackmoney",
+   "description": "Warm paper on near-black",
+   "light": false,
+   "bg": "#0b0b0a",
+   "fg": "#ebe6db",
+   "accent": "#e7c58a",
+   "kinds": {
+    "keyword": "#7fd1a0",
+    "string": "#e6c37a",
+    "number": "#f0885b",
+    "function": "#8fd0ee",
+    "type": "#c9a0e8",
+    "comment": "#7a766a",
+    "text": "#ebe6db",
+    "ident": "#cbe0c9",
+    "member": "#8fd0ee",
+    "punct": "#86837d"
+   },
+   "cursorline": "#11110f",
+   "ansi": [
+    "#0b0b0a",
+    "#7fd1a0",
+    "#e6c37a",
+    "#f0885b",
+    "#8fd0ee",
+    "#c9a0e8",
+    "#e7c58a",
+    "#ebe6db",
+    "#7a766a",
+    "#7fd1a0",
+    "#e6c37a",
+    "#f0885b",
+    "#8fd0ee",
+    "#c9a0e8",
+    "#e7c58a",
+    "#ebe6db"
+   ],
+   "color1": "#7fd1a0"
+  },
+  {
+   "name": "Paper",
+   "description": "Light, ink on cream",
+   "light": true,
+   "bg": "#f6f2e9",
+   "fg": "#1d1c1a",
+   "accent": "#b4532a",
+   "kinds": {
+    "keyword": "#2f6f4f",
+    "string": "#8a5a1a",
+    "number": "#b4532a",
+    "function": "#2c5d8a",
+    "type": "#5a4a8a",
+    "comment": "#8c887c",
+    "text": "#1d1c1a",
+    "ident": "#22352a",
+    "member": "#2c5d8a",
+    "punct": "#7f7c77"
+   },
+   "cursorline": "#ece8e0",
+   "ansi": [
+    "#f6f2e9",
+    "#2f6f4f",
+    "#8a5a1a",
+    "#b4532a",
+    "#2c5d8a",
+    "#5a4a8a",
+    "#b4532a",
+    "#1d1c1a",
+    "#8c887c",
+    "#2f6f4f",
+    "#8a5a1a",
+    "#b4532a",
+    "#2c5d8a",
+    "#5a4a8a",
+    "#b4532a",
+    "#1d1c1a"
+   ],
+   "color1": "#2f6f4f"
+  },
+  {
+   "name": "Sora",
+   "description": "Cool steel and teal",
+   "light": false,
+   "bg": "#0b1015",
+   "fg": "#d9e4ee",
+   "accent": "#4cc9f0",
+   "kinds": {
+    "keyword": "#4cc9f0",
+    "string": "#a9d6e5",
+    "number": "#ffa94d",
+    "function": "#9fb4ff",
+    "type": "#6ee7b7",
+    "comment": "#56687a",
+    "text": "#d9e4ee",
+    "ident": "#afdcef",
+    "member": "#9fb4ff",
+    "punct": "#7c858c"
+   },
+   "cursorline": "#111820",
+   "ansi": [
+    "#0b1015",
+    "#4cc9f0",
+    "#a9d6e5",
+    "#ffa94d",
+    "#9fb4ff",
+    "#6ee7b7",
+    "#4cc9f0",
+    "#d9e4ee",
+    "#56687a",
+    "#4cc9f0",
+    "#a9d6e5",
+    "#ffa94d",
+    "#9fb4ff",
+    "#6ee7b7",
+    "#4cc9f0",
+    "#d9e4ee"
+   ],
+   "color1": "#4cc9f0"
+  },
+  {
+   "name": "Circuit",
+   "description": "Board green, phosphor on black",
+   "light": false,
+   "bg": "#07110c",
+   "fg": "#d3f0dd",
+   "accent": "#3ddc84",
+   "kinds": {
+    "keyword": "#3ddc84",
+    "string": "#ffd166",
+    "number": "#ff8f70",
+    "function": "#59c3f0",
+    "type": "#c792ea",
+    "comment": "#4d6b5a",
+    "text": "#d3f0dd",
+    "ident": "#a6eac2",
+    "member": "#59c3f0",
+    "punct": "#778c7f"
+   },
+   "cursorline": "#0b1a12",
+   "ansi": [
+    "#07110c",
+    "#3ddc84",
+    "#ffd166",
+    "#ff8f70",
+    "#59c3f0",
+    "#c792ea",
+    "#3ddc84",
+    "#d3f0dd",
+    "#4d6b5a",
+    "#3ddc84",
+    "#ffd166",
+    "#ff8f70",
+    "#59c3f0",
+    "#c792ea",
+    "#3ddc84",
+    "#d3f0dd"
+   ],
+   "color1": "#3ddc84"
+  },
+  {
+   "name": "Amber",
+   "description": "Warm amber on ink",
+   "light": false,
+   "bg": "#0e0c08",
+   "fg": "#f1e6cc",
+   "accent": "#f7931a",
+   "kinds": {
+    "keyword": "#f7931a",
+    "string": "#e8d9a0",
+    "number": "#ff7a59",
+    "function": "#ffcf6b",
+    "type": "#9ad1d4",
+    "comment": "#7a6a4a",
+    "text": "#f1e6cc",
+    "ident": "#f3cd97",
+    "member": "#ffcf6b",
+    "punct": "#8b8474"
+   },
+   "cursorline": "#15120c",
+   "ansi": [
+    "#0e0c08",
+    "#f7931a",
+    "#e8d9a0",
+    "#ff7a59",
+    "#ffcf6b",
+    "#9ad1d4",
+    "#f7931a",
+    "#f1e6cc",
+    "#7a6a4a",
+    "#f7931a",
+    "#e8d9a0",
+    "#ff7a59",
+    "#ffcf6b",
+    "#9ad1d4",
+    "#f7931a",
+    "#f1e6cc"
+   ],
+   "color1": "#f7931a"
+  },
+  {
+   "name": "Indigo",
+   "description": "Violet on deep indigo",
+   "light": false,
+   "bg": "#0d0b14",
+   "fg": "#e2dcf2",
+   "accent": "#a97bff",
+   "kinds": {
+    "keyword": "#a97bff",
+    "string": "#c7b8f0",
+    "number": "#ff9ecb",
+    "function": "#8fb2ff",
+    "type": "#7ad9d0",
+    "comment": "#665f80",
+    "text": "#e2dcf2",
+    "ident": "#d1bff6",
+    "member": "#8fb2ff",
+    "punct": "#827e8e"
+   },
+   "cursorline": "#14111e",
+   "ansi": [
+    "#0d0b14",
+    "#a97bff",
+    "#c7b8f0",
+    "#ff9ecb",
+    "#8fb2ff",
+    "#7ad9d0",
+    "#a97bff",
+    "#e2dcf2",
+    "#665f80",
+    "#a97bff",
+    "#c7b8f0",
+    "#ff9ecb",
+    "#8fb2ff",
+    "#7ad9d0",
+    "#a97bff",
+    "#e2dcf2"
+   ],
+   "color1": "#a97bff"
+  },
+  {
+   "name": "Crimson",
+   "description": "Warm terracotta and charcoal",
+   "light": false,
+   "bg": "#140a0a",
+   "fg": "#f4e3d0",
+   "accent": "#ff8f1f",
+   "kinds": {
+    "keyword": "#ff8f1f",
+    "string": "#e8c39e",
+    "number": "#ffd27a",
+    "function": "#7fd1c8",
+    "type": "#e08a96",
+    "comment": "#7a5a52",
+    "text": "#f4e3d0",
+    "ident": "#f7ca9b",
+    "member": "#7fd1c8",
+    "punct": "#8f8177"
+   },
+   "cursorline": "#1e0f0f",
+   "ansi": [
+    "#140a0a",
+    "#ff8f1f",
+    "#e8c39e",
+    "#ffd27a",
+    "#7fd1c8",
+    "#e08a96",
+    "#ff8f1f",
+    "#f4e3d0",
+    "#7a5a52",
+    "#ff8f1f",
+    "#e8c39e",
+    "#ffd27a",
+    "#7fd1c8",
+    "#e08a96",
+    "#ff8f1f",
+    "#f4e3d0"
+   ],
+   "color1": "#ff8f1f"
+  },
+  {
+   "name": "Slate",
+   "description": "Neutral graphite",
+   "light": false,
+   "bg": "#111214",
+   "fg": "#d6d8dc",
+   "accent": "#9aa5b1",
+   "kinds": {
+    "keyword": "#9ab0c4",
+    "string": "#b9c4b0",
+    "number": "#d3a37a",
+    "function": "#c4b8d6",
+    "type": "#a3c4c0",
+    "comment": "#666b73",
+    "text": "#d6d8dc",
+    "ident": "#c4ccd5",
+    "member": "#c4b8d6",
+    "punct": "#7d7f82"
+   },
+   "cursorline": "#1a1b1e",
+   "ansi": [
+    "#111214",
+    "#9ab0c4",
+    "#b9c4b0",
+    "#d3a37a",
+    "#c4b8d6",
+    "#a3c4c0",
+    "#9aa5b1",
+    "#d6d8dc",
+    "#666b73",
+    "#9ab0c4",
+    "#b9c4b0",
+    "#d3a37a",
+    "#c4b8d6",
+    "#a3c4c0",
+    "#9aa5b1",
+    "#d6d8dc"
+   ],
+   "color1": "#9ab0c4"
+  }
+ ],
+ "themeStats": {},
+ "themeThumbs": {
+  "blackmoney": "assets/themes/blackmoney.svg",
+  "paper": "assets/themes/paper.svg",
+  "sora": "assets/themes/sora.svg",
+  "circuit": "assets/themes/circuit.svg",
+  "amber": "assets/themes/amber.svg",
+  "indigo": "assets/themes/indigo.svg",
+  "crimson": "assets/themes/crimson.svg",
+  "slate": "assets/themes/slate.svg"
+ },
+ "work": [
+  {
+   "when": "2025 – present",
+   "title": "BS Computer Science (3rd Semester)",
+   "org": "NUST Balochistan Campus",
+   "where": "Quetta, Pakistan",
+   "desc": "Focusing on Systems Programming in C++, Data Structures & Algorithms, and Cybersecurity fundamentals."
+  },
+  {
+   "when": "2026",
+   "title": "Digital Twin Lab — Qt 6 Simulator",
+   "org": "OOP Engineering Project",
+   "where": "C++17 · Qt 6 · CMake",
+   "desc": "Architected a 7-module desktop drone and sensor telemetry simulator with polymorphic hierarchies, custom exceptions, Qt 6 GUI, and versioned file persistence.",
+   "url": "https://github.com/M-Abdullah98/Digital-Twin-Lab-Qt6-simulator"
+  },
+  {
+   "when": "2025 – 2026",
+   "title": "Cybersecurity, Algorithms & Python Tracks",
+   "org": "Google · UMich · Codio · ADBI · Kaggle",
+   "where": "14 Verified Certificates",
+   "desc": "Completed 14 verified credentials across network security, risk management, C++ algorithms, Python specialization, SQL databases, and Pandas/NumPy."
+  }
+ ],
+ "talks": [],
+ "certificates": {
+  "specialization": {
+   "title": "Python for Everybody Specialization",
+   "issuer": "University of Michigan · Coursera",
+   "instructor": "Dr. Charles Severance",
+   "date": "Jun 22, 2026",
+   "track": "python",
+   "trackLabel": "Python & Data",
+   "id": "1975STEOKTI8",
+   "verifyUrl": "https://coursera.org/verify/specialization/1975STEOKTI8",
+   "courses": [
+    {
+     "num": "01",
+     "title": "Programming for Everybody (Getting Started with Python)",
+     "date": "Aug 18, 2025",
+     "id": "HBWS6M69HJEI",
+     "verifyUrl": "https://coursera.org/verify/HBWS6M69HJEI"
+    },
+    {
+     "num": "02",
+     "title": "Python Data Structures",
+     "date": "Aug 31, 2025",
+     "id": "YUVDWE9M6KDP",
+     "verifyUrl": "https://coursera.org/verify/YUVDWE9M6KDP"
+    },
+    {
+     "num": "03",
+     "title": "Using Python to Access Web Data",
+     "date": "Oct 25, 2025",
+     "id": "83X6CTSJDB6N",
+     "verifyUrl": "https://coursera.org/verify/83X6CTSJDB6N"
+    },
+    {
+     "num": "04",
+     "title": "Using Databases with Python",
+     "date": "Jun 21, 2026",
+     "id": "TL1LO1TRE33B",
+     "verifyUrl": "https://coursera.org/verify/TL1LO1TRE33B"
+    },
+    {
+     "num": "05",
+     "title": "Capstone: Retrieving, Processing, and Visualizing Data with Python",
+     "date": "Jun 22, 2026",
+     "id": "H5QV0CUSR8UU",
+     "verifyUrl": "https://coursera.org/verify/H5QV0CUSR8UU"
+    }
+   ]
+  },
+  "items": [
+   {
+    "title": "Connect and Protect: Networks and Network Security",
+    "issuer": "Google · Coursera",
+    "date": "Jan 15, 2026",
+    "track": "security",
+    "trackLabel": "Cybersecurity",
+    "id": "KOCPHTFKHRY4",
+    "verifyUrl": "https://coursera.org/verify/KOCPHTFKHRY4"
+   },
+   {
+    "title": "Play It Safe: Manage Security Risks",
+    "issuer": "Google · Coursera",
+    "date": "Aug 29, 2025",
+    "track": "security",
+    "trackLabel": "Cybersecurity",
+    "id": "5D8C4S49C0VL",
+    "verifyUrl": "https://coursera.org/verify/5D8C4S49C0VL"
+   },
+   {
+    "title": "Foundations of Cybersecurity",
+    "issuer": "Google · Coursera",
+    "date": "Aug 14, 2025",
+    "track": "security",
+    "trackLabel": "Cybersecurity",
+    "id": "CKO662VC2ZR5",
+    "verifyUrl": "https://coursera.org/verify/CKO662VC2ZR5"
+   },
+   {
+    "title": "C++: Algorithms",
+    "issuer": "Codio · Coursera",
+    "date": "Jun 26, 2026",
+    "track": "algorithms",
+    "trackLabel": "Algorithms",
+    "id": "HQRR193365MD",
+    "verifyUrl": "https://coursera.org/verify/HQRR193365MD"
+   },
+   {
+    "title": "Python for Data Analysis: Pandas & NumPy",
+    "issuer": "Coursera Project Network",
+    "date": "Aug 14, 2025",
+    "track": "python",
+    "trackLabel": "Python & Data",
+    "id": "TBLHRGHXVIU8",
+    "verifyUrl": "https://coursera.org/verify/TBLHRGHXVIU8"
+   },
+   {
+    "title": "Cybersecurity",
+    "issuer": "ADBI E-Learning",
+    "date": "Jul 6, 2025",
+    "track": "security",
+    "trackLabel": "Cybersecurity",
+    "id": "128275-175-180-6189",
+    "verifyUrl": "https://elearning-adbi.org/certificate-verifier/?&code=128275-175-180-6189"
+   },
+   {
+    "title": "Digital Public Infrastructure (DPI): Foundations, Applications, and Future Pathways",
+    "issuer": "ADBI E-Learning",
+    "date": "Jul 31, 2025",
+    "track": "security",
+    "trackLabel": "Digital Infrastructure",
+    "id": "128275-175-396-3087",
+    "verifyUrl": "https://elearning-adbi.org/certificate-verifier/?&code=128275-175-396-3087"
+   },
+   {
+    "title": "Intro to Programming",
+    "issuer": "Kaggle Learn",
+    "date": "Sep 11, 2026",
+    "track": "algorithms",
+    "trackLabel": "Programming Core",
+    "id": "Kaggle Certificate",
+    "verifyUrl": ""
+   }
+  ]
+ },
+ "links": [
+  {
+   "label": "Email",
+   "url": "mailto:muhammadabdullah9745@gmail.com"
+  },
+  {
+   "label": "GitHub",
+   "url": "https://github.com/M-Abdullah98"
+  },
+  {
+   "label": "Digital Twin Lab",
+   "url": "https://github.com/M-Abdullah98/Digital-Twin-Lab-Qt6-simulator"
+  }
+ ],
+ "more": []
+}

@@ -1,0 +1,253 @@
+#include "Source\Battery.h"
+// FIX: Use forward-slash paths (cross-platform). Backslash paths break on Linux/macOS.
+Battery::Battery(float cap, float level, float rate, float health)
+    : capacity(cap), currentLevel(level), chargingRate(rate),
+      batteryHealth(health), status("Idle") {}
+Battery::~Battery() {}
+void Battery::charge() {
+    status = "Charging";
+    currentLevel += chargingRate;
+    if (currentLevel > capacity) currentLevel = capacity;
+}
+void Battery::discharge(float amount) {
+    // FIX: Ignore negative discharge amounts to prevent accidental charging.
+    if (amount < 0.0f) return;
+    status = "Discharging";
+    currentLevel -= amount;
+    if (currentLevel < 0.0f) currentLevel = 0.0f;
+}
+float Battery::getPercentage() const {
+    // FIX: Guard against division-by-zero when capacity is 0.
+    if (capacity <= 0.0f) return 0.0f;
+    return (currentLevel / capacity) * 100.0f;
+}
+bool Battery::isLow() const {
+    return getPercentage() < 20.0f;  // threshold at 20 %
+}
+std::string Battery::getStatus() const {
+    return status;
+}
+void Battery::updateHealth(float decay) {
+    // FIX: Ignore negative decay to prevent accidental health gain.
+    if (decay < 0.0f) return;
+    batteryHealth -= decay;
+    if (batteryHealth < 0.0f) batteryHealth = 0.0f;
+}
+// ── Operator Overloads ────────────────────────────────────────────────────────
+Battery Battery::operator+(const Battery& other) const {
+    // FIX (original): operator+ combined currentLevel values but passed only
+    //   two args to the 4-param constructor, silently leaving chargingRate and
+    //   batteryHealth at their defaults. Now averages the remaining fields.
+    return Battery(
+        capacity + other.capacity,
+        currentLevel + other.currentLevel,
+        (chargingRate + other.chargingRate) / 2.0f,
+        (batteryHealth + other.batteryHealth) / 2.0f
+    );
+}
+Battery Battery::operator-(float amount) const {
+    Battery temp = *this;
+    if (amount >= 0.0f) {
+        temp.currentLevel -= amount;
+        if (temp.currentLevel < 0.0f) temp.currentLevel = 0.0f;
+    }
+    return temp;
+}
+bool Battery::operator==(const Battery& other) const {
+    // FIX: Floating-point equality is unreliable with ==.
+    //   Use an epsilon comparison instead.
+    const float epsilon = 0.001f;
+    return (currentLevel - other.currentLevel < epsilon) &&
+           (other.currentLevel - currentLevel < epsilon);
+}
+bool Battery::operator<(const Battery& other) const {
+    return capacity < other.capacity;
+}
+#include "Source\Coordinate.h"
+#include <iostream>
+Coordinate::Coordinate(float xVal, float yVal, float zVal)
+    : x(xVal), y(yVal), z(zVal) {}
+void Coordinate::resetPosition() {
+    x = y = z = 0.0f;
+}
+void Coordinate::moveTo(float newX, float newY, float newZ) {
+    x = newX;
+    y = newY;
+    z = newZ;
+}
+void Coordinate::translate(float dx, float dy, float dz) {
+    x += dx;
+    y += dy;
+    z += dz;
+}
+void Coordinate::display() const {
+    std::cout << "(" << x << ", " << y << ", " << z << ")\n";
+}
+float Coordinate::distanceTo(const Coordinate& other) const {
+    return std::sqrt(
+        std::pow(x - other.x, 2.0f) +
+        std::pow(y - other.y, 2.0f) +
+        std::pow(z - other.z, 2.0f)
+    );
+}
+// ── Operator Overloads ────────────────────────────────────────────────────────
+float Coordinate::operator-(const Coordinate& other) const {
+    return distanceTo(other);
+}
+Coordinate Coordinate::operator+(const Coordinate& other) const {
+    return Coordinate(x + other.x, y + other.y, z + other.z);
+}
+bool Coordinate::operator==(const Coordinate& other) const {
+    // FIX: Use epsilon comparison instead of exact float equality.
+    const float epsilon = 1e-5f;
+    return (std::fabs(x - other.x) < epsilon) &&
+           (std::fabs(y - other.y) < epsilon) &&
+           (std::fabs(z - other.z) < epsilon);
+}
+#ifndef BATTERY_H
+#define BATTERY_H
+#include <string>
+class Battery {
+private:
+    float capacity;       // Maximum capacity in mAh
+    float currentLevel;   // Current charge level in mAh
+    float chargingRate;   // Rate of charging in mAh per cycle
+    float batteryHealth;  // Health percentage (0–100)
+    std::string status;   // "Charging", "Discharging", "Idle"
+public:
+    // Constructor
+    // FIX: added explicit to prevent accidental implicit conversions.
+    explicit Battery(float cap = 1000.0f, float level = 500.0f,
+                     float rate = 50.0f, float health = 100.0f);
+    // FIX: virtual destructor added so derived-class cleanup is safe
+    //      if Battery is ever used polymorphically.
+    virtual ~Battery();
+    void charge();
+    void discharge(float amount);
+    // FIX: capacity == 0 guard in getPercentage() (see Battery.cpp)
+    float getPercentage() const;
+    bool isLow() const;
+    std::string getStatus() const;
+    void updateHealth(float decay = 0.1f);
+    // Operator Overloads
+    Battery operator+(const Battery& other) const;  // combine capacity
+    Battery operator-(float amount)         const;  // reduce level
+    bool   operator==(const Battery& other) const;  // compare level
+    bool   operator<(const Battery& other)  const;  // compare capacity
+};
+#endif // BATTERY_H
+#ifndef COORDINATE_H
+#define COORDINATE_H
+#include <cmath>
+#include <iosfwd>   // lightweight forward-declaration of std::ostream
+// FIX: original included <iostream> in the header — only needed in the .cpp.
+class Coordinate {
+private:
+    float x, y, z;   // 3-D position
+public:
+    explicit Coordinate(float xVal = 0.0f, float yVal = 0.0f, float zVal = 0.0f);
+    void  resetPosition();
+    void  moveTo(float newX, float newY, float newZ);
+    void  translate(float dx, float dy, float dz);
+    void  display() const;
+    float distanceTo(const Coordinate& other) const;
+    // Accessors — needed by SimulationEngine and others
+    float getX() const { return x; }
+    float getY() const { return y; }
+    float getZ() const { return z; }
+    // Operator Overloads
+    float      operator-(const Coordinate& other) const;  // distance
+    Coordinate operator+(const Coordinate& other) const;  // vector addition
+    bool       operator==(const Coordinate& other) const; // equality
+};
+#endif // COORDINATE_H
+#ifndef TELEMETRYDATA_H
+#define TELEMETRYDATA_H
+#include <string>
+// FIX: Removed <iostream> from header — only needed in the .cpp.
+// FIX: Removed 'using namespace std;' from header.
+class TelemetryData {
+private:
+    float       temperature;
+    float       pressure;
+    float       humidity;
+    float       signalStrength;
+    std::string timestamp;
+    std::string deviceID;
+public:
+    // FIX: string parameters passed by const-reference to avoid unnecessary copies.
+    explicit TelemetryData(float temp   = 0.0f,
+                           float pres   = 0.0f,
+                           float hum    = 0.0f,
+                           float signal = 100.0f,
+                           const std::string& time = "N/A",
+                           const std::string& id   = "Unknown");
+    void resetTelemetry();
+    void updateReading(float temp, float pres, float hum, float signal,
+                       const std::string& time, const std::string& id);
+    void displayTelemetry() const;
+    bool isSignalWeak()     const;
+    // Operator Overloads
+    TelemetryData operator+(const TelemetryData& other) const;  // average readings
+    bool          operator==(const TelemetryData& other) const; // compare readings
+    bool          operator>(const TelemetryData& other)  const; // compare signal
+};
+#endif // TELEMETRYDATA_H
+#include "Source\TelemetryData.h"
+#include <iostream>
+#include <cmath>  // std::fabs
+TelemetryData::TelemetryData(float temp, float pres, float hum,
+                             float signal,
+                             const std::string& time,
+                             const std::string& id)
+    : temperature(temp), pressure(pres), humidity(hum),
+      signalStrength(signal), timestamp(time), deviceID(id) {}
+void TelemetryData::resetTelemetry() {
+    temperature = pressure = humidity = 0.0f;
+    signalStrength = 100.0f;
+    timestamp = "N/A";
+    deviceID  = "Unknown";
+}
+void TelemetryData::updateReading(float temp, float pres, float hum,
+                                  float signal,
+                                  const std::string& time,
+                                  const std::string& id) {
+    temperature    = temp;
+    pressure       = pres;
+    humidity       = hum;
+    signalStrength = signal;
+    timestamp      = time;
+    deviceID       = id;
+}
+void TelemetryData::displayTelemetry() const {
+    std::cout << "Device: "          << deviceID       << " | Time: " << timestamp << "\n"
+              << "Temperature: "     << temperature     << " °C\n"
+              << "Pressure: "        << pressure        << " Pa\n"
+              << "Humidity: "        << humidity        << " %\n"
+              << "Signal Strength: " << signalStrength  << " %\n";
+}
+bool TelemetryData::isSignalWeak() const {
+    return signalStrength < 30.0f;  // threshold at 30 %
+}
+// ── Operator Overloads ────────────────────────────────────────────────────────
+TelemetryData TelemetryData::operator+(const TelemetryData& other) const {
+    // Semantics: average of both readings (documented intent).
+    return TelemetryData(
+        (temperature    + other.temperature)    / 2.0f,
+        (pressure       + other.pressure)       / 2.0f,
+        (humidity       + other.humidity)       / 2.0f,
+        (signalStrength + other.signalStrength) / 2.0f,
+        timestamp, deviceID
+    );
+}
+bool TelemetryData::operator==(const TelemetryData& other) const {
+    // FIX: Use epsilon comparison for all float members.
+    const float eps = 1e-4f;
+    return (std::fabs(temperature    - other.temperature)    < eps) &&
+           (std::fabs(pressure       - other.pressure)       < eps) &&
+           (std::fabs(humidity       - other.humidity)       < eps) &&
+           (std::fabs(signalStrength - other.signalStrength) < eps);
+}
+bool TelemetryData::operator>(const TelemetryData& other) const {
+    return signalStrength > other.signalStrength;
+}

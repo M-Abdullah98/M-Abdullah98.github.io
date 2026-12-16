@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" rx="8" fill="#0b0b0a"/>
+  <rect x="1" y="1" width="798" height="448" rx="7" fill="none" stroke="#2a2926" stroke-width="1.5"/>
+  <rect width="800" height="34" rx="8" fill="#141412"/>
+  <circle cx="22" cy="17" r="4.5" fill="#7a766a"/>
+  <circle cx="38" cy="17" r="4.5" fill="#7a766a"/>
+  <circle cx="54" cy="17" r="4.5" fill="#e7c58a"/>
+  <text x="400" y="21" text-anchor="middle" fill="#a8a296" font-family="monospace" font-size="11">Digital-Twin-Lab-Qt6-simulator — 7-module OOP architecture (C++17 / Qt 6)</text>
+
+  <text x="32" y="64" fill="#e7c58a" font-family="monospace" font-size="12" font-weight="700">MODULE LAYERS (42 C++ / HEADER FILES)</text>
+
+  <rect x="32" y="78" width="224" height="58" rx="4" fill="#141412" stroke="#2c2b27"/>
+  <text x="44" y="98" fill="#7fd1a0" font-family="monospace" font-size="11">Module 1 · Primitives</text>
+  <text x="44" y="118" fill="#ebe6db" font-family="monospace" font-size="10">Battery · Coordinate · Telemetry</text>
+
+  <rect x="288" y="78" width="224" height="58" rx="4" fill="#141412" stroke="#e7c58a"/>
+  <text x="300" y="98" fill="#e7c58a" font-family="monospace" font-size="11">Module 2 · Domain Models</text>
+  <text x="300" y="118" fill="#ebe6db" font-family="monospace" font-size="10">DigitalObject -> Drone / Sensor</text>
+
+  <rect x="544" y="78" width="224" height="58" rx="4" fill="#141412" stroke="#2c2b27"/>
+  <text x="556" y="98" fill="#8fd0ee" font-family="monospace" font-size="11">Module 3 · SimulationEngine</text>
+  <text x="556" y="118" fill="#ebe6db" font-family="monospace" font-size="10">Discrete fleet &amp; telemetry loop</text>
+
+  <rect x="32" y="152" width="224" height="58" rx="4" fill="#141412" stroke="#2c2b27"/>
+  <text x="44" y="172" fill="#c9a0e8" font-family="monospace" font-size="11">Module 4 · Controllers</text>
+  <text x="44" y="192" fill="#ebe6db" font-family="monospace" font-size="10">Device · Sensor · Simulation</text>
+
+  <rect x="288" y="152" width="224" height="58" rx="4" fill="#141412" stroke="#2c2b27"/>
+  <text x="300" y="172" fill="#f0885b" font-family="monospace" font-size="11">Module 5 · Exceptions</text>
+  <text x="300" y="192" fill="#ebe6db" font-family="monospace" font-size="10">InvalidInput · Battery · NotFound</text>
+
+  <rect x="544" y="152" width="224" height="58" rx="4" fill="#141412" stroke="#2c2b27"/>
+  <text x="556" y="172" fill="#7fd1a0" font-family="monospace" font-size="11">Module 6 · Qt 6 GUI (6 Views)</text>
+  <text x="556" y="192" fill="#ebe6db" font-family="monospace" font-size="10">Dashboard · DronePanel · SimWin</text>
+
+  <rect x="32" y="232" width="736" height="186" rx="4" fill="#11110f" stroke="#2c2b27"/>
+  <text x="48" y="256" fill="#7a766a" font-family="monospace" font-size="11">// Module 2 polymorphic inheritance hierarchy + Module 7 DataManager</text>
+  <text x="48" y="284" fill="#e7c58a" font-family="monospace" font-size="13">DigitalObject</text>
+  <text x="48" y="308" fill="#ebe6db" font-family="monospace" font-size="12"> ├── Device ──&gt; AutonomousDevice ──&gt; Drone ──&gt; SurveillanceDrone</text>
+  <text x="48" y="332" fill="#ebe6db" font-family="monospace" font-size="12"> └── Sensor ──&gt; EnvironmentalSensor ──&gt; ClimateSensor</text>
+  <line x1="48" y1="354" x2="752" y2="354" stroke="#242320"/>
+  <text x="48" y="378" fill="#8fd0ee" font-family="monospace" font-size="12">Module 7 · DataManager:</text>
+  <text x="234" y="378" fill="#ebe6db" font-family="monospace" font-size="12">DTL_DEVICES_V1 (devices.dat) · DTL_SENSORS_V1 (sensors.dat) · logs</text>
+  <text x="48" y="402" fill="#7fd1a0" font-family="monospace" font-size="11">Build: cd Module6 &amp;&amp; cmake --preset ucrt64-qt6 &amp;&amp; cmake --build build</text>
+</svg>

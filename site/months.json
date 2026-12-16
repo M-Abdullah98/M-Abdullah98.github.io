@@ -1,0 +1,62 @@
+{
+ "from": "2026-01-01",
+ "to": "2026-12-16",
+ "fetchedAt": "2026-12-16T19:49:52.092Z",
+ "scope": "GitHub-attributed public commit contributions per repository and month",
+ "months": [
+  {
+   "month": "2026-01",
+   "top": []
+  },
+  {
+   "month": "2026-02",
+   "top": []
+  },
+  {
+   "month": "2026-03",
+   "top": []
+  },
+  {
+   "month": "2026-04",
+   "top": []
+  },
+  {
+   "month": "2026-05",
+   "top": []
+  },
+  {
+   "month": "2026-06",
+   "top": []
+  },
+  {
+   "month": "2026-07",
+   "top": []
+  },
+  {
+   "month": "2026-08",
+   "top": []
+  },
+  {
+   "month": "2026-09",
+   "top": []
+  },
+  {
+   "month": "2026-10",
+   "top": [
+    {
+     "repo": "Digital-Twin-Lab-Qt6-simulator",
+     "owner": "M-Abdullah98",
+     "commits": 3
+    }
+   ]
+  },
+  {
+   "month": "2026-11",
+   "top": []
+  },
+  {
+   "month": "2026-12",
+   "top": []
+  }
+ ]
+}

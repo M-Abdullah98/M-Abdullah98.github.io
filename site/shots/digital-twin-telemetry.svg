@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" rx="8" fill="#0b0b0a"/>
+  <rect x="1" y="1" width="798" height="448" rx="7" fill="none" stroke="#2a2926" stroke-width="1.5"/>
+  <rect width="800" height="34" rx="8" fill="#141412"/>
+  <circle cx="22" cy="17" r="4.5" fill="#7a766a"/>
+  <circle cx="38" cy="17" r="4.5" fill="#7a766a"/>
+  <circle cx="54" cy="17" r="4.5" fill="#7fd1a0"/>
+  <text x="400" y="21" text-anchor="middle" fill="#a8a296" font-family="monospace" font-size="11">Module 6 · Qt 6 Widgets Desktop Interface &amp; Simulation Pipeline</text>
+
+  <text x="36" y="70" fill="#7fd1a0" font-family="monospace" font-size="12">$ cmake --preset ucrt64-qt6 &amp;&amp; cmake --build build</text>
+  <text x="36" y="94" fill="#ebe6db" font-family="monospace" font-size="12">[7/7] Linking CXX executable Module6/build/DigitalTwinLab</text>
+  <text x="36" y="116" fill="#8fd0ee" font-family="monospace" font-size="11">Modules linked: Module1..Module7 · Compiler: C++17 · UI: Qt6::Widgets</text>
+
+  <rect x="36" y="140" width="352" height="274" rx="4" fill="#121210" stroke="#2c2b27"/>
+  <text x="52" y="166" fill="#e7c58a" font-family="monospace" font-size="12">QT 6 GUI COMPONENTS</text>
+  <text x="52" y="196" fill="#ebe6db" font-family="monospace" font-size="12">01  LoginWindow.h / .cpp</text>
+  <text x="52" y="216" fill="#7a766a" font-family="monospace" font-size="10.5">    Operator session entry gate</text>
+  <text x="52" y="244" fill="#ebe6db" font-family="monospace" font-size="12">02  DeviceDashboard.h / .cpp</text>
+  <text x="52" y="264" fill="#7a766a" font-family="monospace" font-size="10.5">    Live fleet &amp; sensor inventory table</text>
+  <text x="52" y="292" fill="#ebe6db" font-family="monospace" font-size="12">03  DroneControlPanel.h / .cpp</text>
+  <text x="52" y="312" fill="#7a766a" font-family="monospace" font-size="10.5">    Takeoff, landing &amp; battery checks</text>
+  <text x="52" y="340" fill="#ebe6db" font-family="monospace" font-size="12">04  SimulationControlWindow.h / .cpp</text>
+  <text x="52" y="360" fill="#7a766a" font-family="monospace" font-size="10.5">    Step execution &amp; event telemetry log</text>
+  <text x="52" y="388" fill="#ebe6db" font-family="monospace" font-size="12">05  UIController + MainWindow</text>
+
+  <rect x="412" y="140" width="352" height="274" rx="4" fill="#121210" stroke="#2c2b27"/>
+  <text x="428" y="166" fill="#e7c58a" font-family="monospace" font-size="12">TELEMETRY &amp; EXCEPTION GUARDRAILS</text>
+  <polyline points="432,300 475,274 520,282 565,240 610,252 655,212 700,224 744,196" fill="none" stroke="#7fd1a0" stroke-width="2"/>
+  <polyline points="432,324 475,320 520,312 565,298 610,296 655,284 700,278 744,268" fill="none" stroke="#e7c58a" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <text x="428" y="352" fill="#7fd1a0" font-family="monospace" font-size="11">── Fleet Telemetry Throughput</text>
+  <text x="428" y="372" fill="#e7c58a" font-family="monospace" font-size="11">-- Battery &amp; Sensor State Curve</text>
+  <text x="428" y="398" fill="#f0885b" font-family="monospace" font-size="10.5">Guards: LowBattery · InvalidInput · NotFound</text>
+</svg>

@@ -1,0 +1,219 @@
+{
+  "identity": {
+    "name": "Muhammad Abdullah",
+    "barTitle": "MUHAMMAD ABDULLAH",
+    "terminalUser": "abdullah",
+    "domain": "m-abdullah98.github.io",
+    "tagline": "c++ systems, data structures & algorithms, cybersecurity.",
+    "github": "M-Abdullah98",
+    "storagePrefix": "mabdullah"
+  },
+  "about": {
+    "bio": "BS Computer Science student (3rd Semester) at NUST Balochistan Campus, focusing on Systems Programming in C++, Data Structures & Algorithms, and Cybersecurity.",
+    "extra": "NUST Balochistan Campus · 3rd Semester · C++17 · Python · Cybersecurity"
+  },
+  "links": [
+    {
+      "label": "Email",
+      "url": "mailto:muhammadabdullah9745@gmail.com"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/M-Abdullah98"
+    },
+    {
+      "label": "Digital Twin Lab",
+      "url": "https://github.com/M-Abdullah98/Digital-Twin-Lab-Qt6-simulator"
+    }
+  ],
+  "work": [
+    {
+      "when": "2025 – present",
+      "title": "BS Computer Science (3rd Semester)",
+      "org": "NUST Balochistan Campus",
+      "where": "Quetta, Pakistan",
+      "desc": "Focusing on Systems Programming in C++, Data Structures & Algorithms, and Cybersecurity fundamentals."
+    },
+    {
+      "when": "2026",
+      "title": "Digital Twin Lab — Qt 6 Simulator",
+      "org": "OOP Engineering Project",
+      "where": "C++17 · Qt 6 · CMake",
+      "desc": "Architected a 7-module desktop drone and sensor telemetry simulator with polymorphic hierarchies, custom exceptions, Qt 6 GUI, and versioned file persistence.",
+      "url": "https://github.com/M-Abdullah98/Digital-Twin-Lab-Qt6-simulator"
+    },
+    {
+      "when": "2025 – 2026",
+      "title": "Cybersecurity, Algorithms & Python Tracks",
+      "org": "Google · UMich · Codio · ADBI · Kaggle",
+      "where": "14 Verified Certificates",
+      "desc": "Completed 14 verified credentials across network security, risk management, C++ algorithms, Python specialization, SQL databases, and Pandas/NumPy."
+    }
+  ],
+  "projects": [
+    {
+      "name": "Digital-Twin-Lab-Qt6-simulator",
+      "tag": "Systems · C++17 / Qt 6",
+      "desc": "A C++17 / Qt 6 desktop application simulating autonomous drones and environmental sensor telemetry across 7 OOP modules.",
+      "long": "Built incrementally across seven decoupled modules: core value primitives (Battery, Coordinate, TelemetryData), polymorphic DigitalObject -> Device -> Drone -> SurveillanceDrone and Sensor -> EnvironmentalSensor -> ClimateSensor hierarchies, SimulationEngine, dedicated controllers, custom domain exceptions, a 6-view Qt 6 Widgets GUI configured with CMake + Ninja, and versioned DataManager serialization.",
+      "githubRepo": "M-Abdullah98/Digital-Twin-Lab-Qt6-simulator",
+      "shots": [
+        "shots/digital-twin-architecture.svg",
+        "shots/digital-twin-telemetry.svg"
+      ],
+      "stack": [
+        "C++17",
+        "Qt 6",
+        "CMake",
+        "Ninja",
+        "OOP Architecture",
+        "Git"
+      ],
+      "url": "https://github.com/M-Abdullah98/Digital-Twin-Lab-Qt6-simulator"
+    }
+  ],
+  "talks": [],
+  "certificates": {
+    "specialization": {
+      "title": "Python for Everybody Specialization",
+      "issuer": "University of Michigan · Coursera",
+      "instructor": "Dr. Charles Severance",
+      "date": "Jun 22, 2026",
+      "track": "python",
+      "trackLabel": "Python & Data",
+      "id": "1975STEOKTI8",
+      "verifyUrl": "https://coursera.org/verify/specialization/1975STEOKTI8",
+      "courses": [
+        {
+          "num": "01",
+          "title": "Programming for Everybody (Getting Started with Python)",
+          "date": "Aug 18, 2025",
+          "id": "HBWS6M69HJEI",
+          "verifyUrl": "https://coursera.org/verify/HBWS6M69HJEI"
+        },
+        {
+          "num": "02",
+          "title": "Python Data Structures",
+          "date": "Aug 31, 2025",
+          "id": "YUVDWE9M6KDP",
+          "verifyUrl": "https://coursera.org/verify/YUVDWE9M6KDP"
+        },
+        {
+          "num": "03",
+          "title": "Using Python to Access Web Data",
+          "date": "Oct 25, 2025",
+          "id": "83X6CTSJDB6N",
+          "verifyUrl": "https://coursera.org/verify/83X6CTSJDB6N"
+        },
+        {
+          "num": "04",
+          "title": "Using Databases with Python",
+          "date": "Jun 21, 2026",
+          "id": "TL1LO1TRE33B",
+          "verifyUrl": "https://coursera.org/verify/TL1LO1TRE33B"
+        },
+        {
+          "num": "05",
+          "title": "Capstone: Retrieving, Processing, and Visualizing Data with Python",
+          "date": "Jun 22, 2026",
+          "id": "H5QV0CUSR8UU",
+          "verifyUrl": "https://coursera.org/verify/H5QV0CUSR8UU"
+        }
+      ]
+    },
+    "items": [
+      {
+        "title": "Connect and Protect: Networks and Network Security",
+        "issuer": "Google · Coursera",
+        "date": "Jan 15, 2026",
+        "track": "security",
+        "trackLabel": "Cybersecurity",
+        "id": "KOCPHTFKHRY4",
+        "verifyUrl": "https://coursera.org/verify/KOCPHTFKHRY4"
+      },
+      {
+        "title": "Play It Safe: Manage Security Risks",
+        "issuer": "Google · Coursera",
+        "date": "Aug 29, 2025",
+        "track": "security",
+        "trackLabel": "Cybersecurity",
+        "id": "5D8C4S49C0VL",
+        "verifyUrl": "https://coursera.org/verify/5D8C4S49C0VL"
+      },
+      {
+        "title": "Foundations of Cybersecurity",
+        "issuer": "Google · Coursera",
+        "date": "Aug 14, 2025",
+        "track": "security",
+        "trackLabel": "Cybersecurity",
+        "id": "CKO662VC2ZR5",
+        "verifyUrl": "https://coursera.org/verify/CKO662VC2ZR5"
+      },
+      {
+        "title": "C++: Algorithms",
+        "issuer": "Codio · Coursera",
+        "date": "Jun 26, 2026",
+        "track": "algorithms",
+        "trackLabel": "Algorithms",
+        "id": "HQRR193365MD",
+        "verifyUrl": "https://coursera.org/verify/HQRR193365MD"
+      },
+      {
+        "title": "Python for Data Analysis: Pandas & NumPy",
+        "issuer": "Coursera Project Network",
+        "date": "Aug 14, 2025",
+        "track": "python",
+        "trackLabel": "Python & Data",
+        "id": "TBLHRGHXVIU8",
+        "verifyUrl": "https://coursera.org/verify/TBLHRGHXVIU8"
+      },
+      {
+        "title": "Cybersecurity",
+        "issuer": "ADBI E-Learning",
+        "date": "Jul 6, 2025",
+        "track": "security",
+        "trackLabel": "Cybersecurity",
+        "id": "128275-175-180-6189",
+        "verifyUrl": "https://elearning-adbi.org/certificate-verifier/?&code=128275-175-180-6189"
+      },
+      {
+        "title": "Digital Public Infrastructure (DPI): Foundations, Applications, and Future Pathways",
+        "issuer": "ADBI E-Learning",
+        "date": "Jul 31, 2025",
+        "track": "security",
+        "trackLabel": "Digital Infrastructure",
+        "id": "128275-175-396-3087",
+        "verifyUrl": "https://elearning-adbi.org/certificate-verifier/?&code=128275-175-396-3087"
+      },
+      {
+        "title": "Intro to Programming",
+        "issuer": "Kaggle Learn",
+        "date": "Sep 11, 2026",
+        "track": "algorithms",
+        "trackLabel": "Programming Core",
+        "id": "Kaggle Certificate",
+        "verifyUrl": ""
+      }
+    ]
+  },
+  "wallRepos": [
+    [
+      "M-Abdullah98/Digital-Twin-Lab-Qt6-simulator",
+      6
+    ]
+  ],
+  "siteStack": [
+    {
+      "name": "Vanilla JS",
+      "via": "zero-build ES modules"
+    },
+    {
+      "name": "Canvas 2D",
+      "via": "code wall + MA wireframe + ink"
+    },
+    {
+      "name": "GitHub Pages",
+      "via": "m-abdullah98.github.io"
+    }
+  ]
+}
