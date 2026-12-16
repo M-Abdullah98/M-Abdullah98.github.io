@@ -11,7 +11,7 @@ const BOUND = { x0: -14, y0: -14, x1: 114, y1: 114 };
 const GROW = { step: 1.15, kill: 2.1, reach: 17, rate: 34, jitter: 0.14, cap: 9000, stall: 4, near: 2, base: 4282 };
 const FIELD = { cell: 1, sigma: 1.5, rest: 0.45 };
 const ECHO = { ms: 1400, rise: 380, fresh: 450, start: 0.85 };
-const CYCLE = { hold: 7000, rest: 1400, back: 1.6 };
+const CYCLE = { hold: 5200, rest: 900, back: 2.0, settle: 380, fade: 850 };
 const TEDDY = { chance: 0.35, at: 0.3, fall: 260, notice: 900, back: 32, pick: 420, home: 48 };
 const WALK = { every: 48000, leg: 3200, turn: 1200, fadeIn: 400, fadeOut: 250 };
 const ABOUT = ["nust bscs · sem 3", "systems & security"];
@@ -19,8 +19,8 @@ const RULE = { gap: 4, dx: 3 };
 const GLOW = { band: 0.2, ms: 2000, eyes: 0.43, touch: 2500, levels: 12, lift: 0.2, gain: 0.95, in: 300 };
 const TICK = { every: 1000, load: 24, size: 2.6 };
 const LOAD = [4, 16, 64, 256];
-const WIDTH = [0.5, 0.75, 1.05, 1.45, 1.95];
-const ALPHA = [0.5, 0.62, 0.74, 0.86, 0.95];
+const WIDTH = [0.45, 0.65, 0.9, 1.2, 1.55];
+const ALPHA = [0.36, 0.46, 0.56, 0.68, 0.8];
 const MM = 25.4 / 96;
 const TAU = Math.PI * 2;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -170,7 +170,7 @@ export function createBlueprint(host, { points = 0, from = "", to = "", owner = 
     return smooth(((a * (1 - tx) + b * tx) * (1 - ty) + (c * (1 - tx) + d * tx) * ty) / norm);
   }
 
-  let elapsed = 0, acc = 0, done = N === 0, settled = false, phase = "sim", end = 0, timer = 0;
+  let elapsed = 0, acc = 0, done = N === 0, settled = false, phase = "sim", end = 0, timer = 0, latched = false, fadeOut = 1;
   const clock = () => Math.max(0, elapsed - ECHO.ms * ECHO.start);
 
   function kill(a) {
@@ -681,27 +681,57 @@ export function createBlueprint(host, { points = 0, from = "", to = "", owner = 
   brushCtx.fillStyle = brushGrad;
   brushCtx.fillRect(0, 0, 48, 48);
 
+  function paintMonogram(ctx, alphaScale = 1) {
+    const { ink, accent, paper } = colors;
+    ctx.save();
+    ctx.translate(ox, oy);
+    ctx.scale(S, S);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = `rgba(${ink},${(0.72 * alphaScale).toFixed(3)})`;
+    ctx.stroke(HEX_PATH);
+    ctx.lineWidth = 1.85;
+    ctx.strokeStyle = `rgba(${ink},${(0.98 * alphaScale).toFixed(3)})`;
+    ctx.stroke(CORE_PATH);
+    ctx.lineWidth = 1.35;
+    for (const [cx, cy, r] of MARK_NODES) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, TAU);
+      ctx.fillStyle = paper;
+      ctx.fill();
+      ctx.strokeStyle = `rgba(${accent},${(0.96 * alphaScale).toFixed(3)})`;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   function drawRevealedMark(c) {
-    if (shown < 2 || !revealCtx || !maskCtx) return;
+    if (!revealCtx || !maskCtx) return;
+    if (latched) {
+      if (fadeOut <= 0.01) return;
+      paintMonogram(c, fadeOut);
+      return;
+    }
+    if (shown < 2) return;
     if (revealCanvas.width !== canvas.width || revealCanvas.height !== canvas.height) {
       revealCanvas.width = maskCanvas.width = canvas.width;
       revealCanvas.height = maskCanvas.height = canvas.height;
     }
-    const { ink, accent, paper } = colors;
     const now = clock();
 
     // 1. Build union mask of regions the current has already passed
     maskCtx.setTransform(1, 0, 0, 1, 0, 0);
     maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
     maskCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const radius = Math.max(9, 6.2 * S);
+    const radius = Math.max(9, 6.4 * S);
     const size = radius * 2;
     let painted = false;
     for (let k = 1; k < shown; k++) {
-      const age = settled ? 1000 : now - nb[k] - 80;
+      const age = now - nb[k] - 60;
       if (age <= 0) continue;
       painted = true;
-      const alpha = settled ? 1 : Math.min(1, age / 280);
+      const alpha = Math.min(1, age / 240);
       const x = ox + nx[k] * S;
       const y = oy + ny[k] * S;
       maskCtx.globalAlpha = alpha;
@@ -710,32 +740,12 @@ export function createBlueprint(host, { points = 0, from = "", to = "", owner = 
     maskCtx.globalAlpha = 1;
     if (!painted) return;
 
-    // 2. Paint crisp monogram on revealCanvas and mask once with union maskCanvas
+    // 2. Paint high-contrast monogram on revealCanvas and mask once with union maskCanvas
     revealCtx.setTransform(1, 0, 0, 1, 0, 0);
     revealCtx.clearRect(0, 0, revealCanvas.width, revealCanvas.height);
     revealCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     revealCtx.globalCompositeOperation = "source-over";
-    revealCtx.save();
-    revealCtx.translate(ox, oy);
-    revealCtx.scale(S, S);
-    revealCtx.lineCap = "round";
-    revealCtx.lineJoin = "round";
-    revealCtx.lineWidth = 1.15;
-    revealCtx.strokeStyle = `rgba(${ink},0.22)`;
-    revealCtx.stroke(HEX_PATH);
-    revealCtx.lineWidth = 1.35;
-    revealCtx.strokeStyle = `rgba(${ink},0.38)`;
-    revealCtx.stroke(CORE_PATH);
-    revealCtx.lineWidth = 1.15;
-    for (const [cx, cy, r] of MARK_NODES) {
-      revealCtx.beginPath();
-      revealCtx.arc(cx, cy, r, 0, TAU);
-      revealCtx.fillStyle = paper;
-      revealCtx.fill();
-      revealCtx.strokeStyle = `rgba(${accent},0.78)`;
-      revealCtx.stroke();
-    }
-    revealCtx.restore();
+    paintMonogram(revealCtx, 1);
 
     revealCtx.setTransform(1, 0, 0, 1, 0, 0);
     revealCtx.globalCompositeOperation = "destination-in";
@@ -757,11 +767,13 @@ export function createBlueprint(host, { points = 0, from = "", to = "", owner = 
   }
 
   function drawOver(c) {
-    if (elapsed >= ECHO.ms * ECHO.start) {
+    if (latched || elapsed >= ECHO.ms * ECHO.start) {
       drawRevealedMark(c);
-      drawTree(c);
-      drawDims(c);
-      drawCallouts(c);
+      if (shown > 1) {
+        drawTree(c);
+        drawDims(c);
+        drawCallouts(c);
+      }
     }
     drawTwin(c);
   }
@@ -1066,22 +1078,44 @@ export function createBlueprint(host, { points = 0, from = "", to = "", owner = 
 
   function advance(dt) {
     if (phase === "replay") {
+      latched = false;
+      fadeOut = 1;
       elapsed = Math.min(end, elapsed + dt);
       syncShown();
-      if (elapsed >= end) pause("hold", CYCLE.hold, "back");
+      if (elapsed >= end) {
+        latched = true;
+        pause("settle", CYCLE.settle, "retract");
+      }
       return;
     }
-    if (phase === "back") {
-      elapsed = Math.max(0, elapsed - dt * CYCLE.back);
+    if (phase === "retract") {
+      const floor = ECHO.ms * ECHO.start;
+      elapsed = Math.max(floor, elapsed - dt * CYCLE.back);
       syncShown();
-      if (elapsed <= 0) pause("rest", CYCLE.rest, "replay");
+      if (shown <= 1 || elapsed <= floor) {
+        setShown(0);
+        elapsed = floor;
+        pause("hold", CYCLE.hold, "fade");
+      }
+      return;
+    }
+    if (phase === "fade") {
+      fadeOut = Math.max(0, fadeOut - dt / CYCLE.fade);
+      elapsed = Math.max(0, ECHO.ms * ECHO.start * fadeOut);
+      if (fadeOut <= 0) {
+        latched = false;
+        fadeOut = 1;
+        elapsed = 0;
+        pause("rest", CYCLE.rest, "replay");
+      }
       return;
     }
     elapsed += dt;
     if (done) {
       if (clock() - lastBorn >= ECHO.fresh && elapsed >= ECHO.ms + ECHO.rise) {
         end = elapsed;
-        pause("hold", CYCLE.hold, "back");
+        latched = true;
+        pause("settle", CYCLE.settle, "retract");
       }
       return;
     }
@@ -1161,6 +1195,9 @@ export function createBlueprint(host, { points = 0, from = "", to = "", owner = 
     if (!count && N) addNode(ROOT[0], ROOT[1], -1);
     for (let n = 0; !done && n < 4000; n++) grow();
     done = true;
+    setShown(0);
+    latched = true;
+    fadeOut = 1;
     lastBorn = -ECHO.fresh;
     settled = true;
     phase = "static";
