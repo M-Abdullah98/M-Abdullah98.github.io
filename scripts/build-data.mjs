@@ -186,12 +186,27 @@ const projects = CONFIG.projects.map((p) => {
   if (p.more) MORE.push(id);
   const full = p.githubRepo || (p.url?.startsWith("https://github.com/") ? p.url.replace("https://github.com/", "").replace(/\/$/, "") : null);
   const facts = repoFacts(full);
-  const images = (p.shots || []).map((s, i) => ({
-    file: s.startsWith("shots/") ? s : `shots/${path.basename(s)}`,
-    source: s,
-    alt: `${p.name} screenshot ${i + 1}`,
-    xray: false,
-  }));
+  const images = (p.shots || []).map((s, i) => {
+    if (typeof s === "object" && s !== null) {
+      const f = s.file.startsWith("shots/") ? s.file : `shots/${path.basename(s.file)}`;
+      return {
+        file: f,
+        source: s.source || f,
+        label: s.label || path.basename(f),
+        alt: s.alt || `${p.name} screenshot ${i + 1}`,
+        xray: Boolean(s.xray),
+        ...(s.kind ? { kind: s.kind } : {}),
+        ...(s.video ? { video: s.video } : {}),
+        ...(s.duration ? { duration: s.duration } : {}),
+      };
+    }
+    return {
+      file: s.startsWith("shots/") ? s : `shots/${path.basename(s)}`,
+      source: s,
+      alt: `${p.name} screenshot ${i + 1}`,
+      xray: false,
+    };
+  });
   const lines = [
     `# ${p.name}`,
     "",
@@ -211,18 +226,20 @@ const projects = CONFIG.projects.map((p) => {
     url: p.url || null,
     description: p.desc,
     tag: p.tag || null,
+    note: p.note || null,
     stars: facts.stars ?? p.stars ?? null,
     language: facts.language ?? p.stack?.[0] ?? null,
-    pushed: facts.pushed ?? null,
+    pushed: facts.pushed ?? p.pushed ?? null,
     forks: facts.forks ?? null,
     watchers: facts.watchers ?? null,
     issues: facts.issues ?? null,
-    license: facts.license ?? null,
-    created: facts.created ?? null,
+    license: facts.license ?? p.license ?? null,
+    created: facts.created ?? p.created ?? null,
     branch: facts.branch ?? "main",
-    commits: facts.commits ?? null,
-    files: facts.files ?? null,
-    counts: {},
+    commits: facts.commits ?? p.commits ?? null,
+    files: facts.files ?? p.files ?? null,
+    counts: p.counts || {},
+    links: p.links || [],
     github: full ? `https://github.com/${full}` : null,
     stack: p.stack || [],
     images,
@@ -250,30 +267,32 @@ async function icon(name) {
 
 if (FETCH_GH) {
   const owned = gh("--paginate", `users/${OWNER}/repos?per_page=100&type=owner`).filter((r) => !r.fork);
-  const langBytes = new Map();
-  for (const r of owned.slice(0, 80)) {
-    const l = ghTry(`repos/${r.full_name}/languages`) || {};
-    for (const [name, bytes] of Object.entries(l)) {
-      const e = langBytes.get(name) || { name, bytes: 0, repos: 0 };
-      e.bytes += bytes;
-      e.repos += 1;
-      langBytes.set(name, e);
+  if (!CONFIG.preserveStack) {
+    const langBytes = new Map();
+    for (const r of owned.slice(0, 80)) {
+      const l = ghTry(`repos/${r.full_name}/languages`) || {};
+      for (const [name, bytes] of Object.entries(l)) {
+        const e = langBytes.get(name) || { name, bytes: 0, repos: 0 };
+        e.bytes += bytes;
+        e.repos += 1;
+        langBytes.set(name, e);
+      }
     }
+    const totalBytes = [...langBytes.values()].reduce((s, l) => s + l.bytes, 0) || 1;
+    const languages = [];
+    for (const l of [...langBytes.values()].sort((a, b) => b.bytes - a.bytes).slice(0, 12)) {
+      languages.push({ ...l, share: l.bytes / totalBytes, icon: await icon(l.name) });
+    }
+    const toolCount = new Map();
+    for (const p of CONFIG.projects) for (const s of p.stack || []) toolCount.set(s, (toolCount.get(s) || 0) + 1);
+    const tools = [];
+    for (const [name, repos] of [...toolCount].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 18)) {
+      tools.push({ name, repos, via: ["projects"], icon: await icon(name) });
+    }
+    const site = [];
+    for (const s of CONFIG.siteStack || []) site.push({ ...s, icon: await icon(s.name) });
+    write("site/stack.json", { fetchedAt: iso, owner: OWNER, repos: Math.min(owned.length, 80), languages, tools, ai: [], site, source: "GitHub languages API + project stacks" });
   }
-  const totalBytes = [...langBytes.values()].reduce((s, l) => s + l.bytes, 0) || 1;
-  const languages = [];
-  for (const l of [...langBytes.values()].sort((a, b) => b.bytes - a.bytes).slice(0, 12)) {
-    languages.push({ ...l, share: l.bytes / totalBytes, icon: await icon(l.name) });
-  }
-  const toolCount = new Map();
-  for (const p of CONFIG.projects) for (const s of p.stack || []) toolCount.set(s, (toolCount.get(s) || 0) + 1);
-  const tools = [];
-  for (const [name, repos] of [...toolCount].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 18)) {
-    tools.push({ name, repos, via: ["projects"], icon: await icon(name) });
-  }
-  const site = [];
-  for (const s of CONFIG.siteStack || []) site.push({ ...s, icon: await icon(s.name) });
-  write("site/stack.json", { fetchedAt: iso, owner: OWNER, repos: Math.min(owned.length, 80), languages, tools, ai: [], site, source: "GitHub languages API + project stacks" });
 
   const LEVEL = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
   const cal = gql(`{user(login:"${OWNER}"){followers{totalCount} contributionsCollection(from:"${YEAR}-01-01T00:00:00Z",to:"${iso}"){contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}}}}`).user;

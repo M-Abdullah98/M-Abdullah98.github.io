@@ -1,6 +1,6 @@
 {
  "owner": "M-Abdullah98",
- "fetchedAt": "2026-12-16T19:49:52.092Z",
+ "fetchedAt": "2026-12-17T21:42:36.349Z",
  "about": {
   "repo": "M-Abdullah98",
   "lines": [
@@ -8,19 +8,125 @@
    "",
    "BS Computer Science student (3rd Semester) at NUST Balochistan Campus, focusing on Systems Programming in C++, Data Structures & Algorithms, and Cybersecurity.",
    "",
-   "NUST Balochistan Campus · 3rd Semester · C++17 · Python · Cybersecurity",
+   "NUST Balochistan Campus · 3rd Semester · C++17 · Qt 6 · Python · Cybersecurity",
    "",
    "[Email](mailto:muhammadabdullah9745@gmail.com)",
    "[GitHub](https://github.com/M-Abdullah98)",
+   "[HuffmanCompressor](https://github.com/M-Abdullah98/HuffmanCompressor)",
    "[Digital Twin Lab](https://github.com/M-Abdullah98/Digital-Twin-Lab-Qt6-simulator)"
   ]
  },
  "projects": [
   {
+   "repo": "huffmancompressor",
+   "url": "https://github.com/M-Abdullah98/HuffmanCompressor",
+   "description": "C++17 & Qt 6 lossless file compressor using Huffman coding, a custom Min-Heap, bit-level .huf serialization, and an interactive GUI.",
+   "tag": "DSA & Systems · C++17 / Qt 6",
+   "note": "10/10 CTest suites passing · MIT · includes demo video & PDF report",
+   "stars": 0,
+   "language": "C++",
+   "pushed": "2026-12-17",
+   "forks": 0,
+   "watchers": 0,
+   "issues": 0,
+   "license": "MIT",
+   "created": "2026-12-17",
+   "branch": "main",
+   "commits": 2,
+   "files": 76,
+   "counts": {
+    "tests": 10
+   },
+   "links": [
+    {
+     "label": "report.pdf",
+     "url": "https://github.com/M-Abdullah98/HuffmanCompressor/blob/main/deliverables/HuffmanCompressor_Report.pdf"
+    }
+   ],
+   "github": "https://github.com/M-Abdullah98/HuffmanCompressor",
+   "stack": [
+    "C++17",
+    "Qt 6",
+    "Min-Heap / Huffman",
+    "Bit-level I/O",
+    "CMake",
+    "CTest (10 suites)"
+   ],
+   "images": [
+    {
+     "file": "shots/huffman-dashboard.png",
+     "source": "shots/huffman-dashboard.png",
+     "label": "dashboard-overview.png",
+     "alt": "Huffman Suite Qt 6 Overview Dashboard showing compression mix, savings, and pipeline metrics",
+     "xray": false
+    },
+    {
+     "file": "shots/huffman-dashboard.png",
+     "source": "shots/huffman-dashboard.png",
+     "label": "demo-walkthrough.mp4",
+     "alt": "HuffmanCompressor Qt 6 interactive demo walkthrough",
+     "xray": false,
+     "kind": "film",
+     "video": "shots/huffman-demo.mp4",
+     "duration": 14.38
+    },
+    {
+     "file": "shots/huffman-compress.png",
+     "source": "shots/huffman-compress.png",
+     "label": "compress-view.png",
+     "alt": "Huffman Suite Compress view with byte frequency table and prefix-free codes",
+     "xray": false
+    },
+    {
+     "file": "shots/huffman-archive-inspector.png",
+     "source": "shots/huffman-archive-inspector.png",
+     "label": "code-explorer-tree.png",
+     "alt": "Huffman Suite Code Explorer with interactive QGraphicsView Huffman binary tree",
+     "xray": false
+    },
+    {
+     "file": "shots/huffman-code-explorer.png",
+     "source": "shots/huffman-code-explorer.png",
+     "label": "archive-inspector.png",
+     "alt": "Huffman Suite Archive Inspector auditing .huf headers and Shannon entropy",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# HuffmanCompressor",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### C++17 & Qt 6 lossless file compressor using Huffman coding, a custom Min-Heap, bit-level .huf serialization, and an interactive GUI.",
+    "",
+    "Built from scratch around a 256-bucket frequency counter, deterministic",
+    "array-backed MinHeap with insertion-order tie-breaking, prefix-free",
+    "HuffmanTree with DFS code generation, custom HUF binary headers, and strict",
+    "MSB-first BitWriter/BitReader serialization. Ships with a multi-page Qt 6",
+    "GUI (Dashboard, Compress/Decompress, QGraphicsView Code Explorer, Archive",
+    "Inspector, History) and 10 passing CTest unit, randomised round-trip,",
+    "archive validation, and GUI smoke test suites.",
+    "",
+    "Built with C++17 · Qt 6 · Min-Heap / Huffman · Bit-level I/O · CMake · CTest (10 suites)",
+    "",
+    "\u0001IMG1\u0001",
+    "",
+    "\u0001IMG2\u0001",
+    "",
+    "\u0001IMG3\u0001",
+    "",
+    "\u0001IMG4\u0001",
+    "",
+    "[Visit](https://github.com/M-Abdullah98/HuffmanCompressor)",
+    "[report.pdf](https://github.com/M-Abdullah98/HuffmanCompressor/blob/main/deliverables/HuffmanCompressor_Report.pdf)"
+   ]
+  },
+  {
    "repo": "digital-twin-lab-qt6-simulator",
    "url": "https://github.com/M-Abdullah98/Digital-Twin-Lab-Qt6-simulator",
    "description": "A C++17 / Qt 6 desktop application simulating autonomous drones and environmental sensor telemetry across 7 OOP modules.",
    "tag": "Systems · C++17 / Qt 6",
+   "note": "Primitives · Domain · Engine · Controllers · Exceptions · Qt 6 GUI · DataManager",
    "stars": 0,
    "language": "C++",
    "pushed": "2026-10-27",
@@ -32,7 +138,10 @@
    "branch": "main",
    "commits": 3,
    "files": 49,
-   "counts": {},
+   "counts": {
+    "modules": 7
+   },
+   "links": [],
    "github": "https://github.com/M-Abdullah98/Digital-Twin-Lab-Qt6-simulator",
    "stack": [
     "C++17",
@@ -420,7 +529,15 @@
    "desc": "Focusing on Systems Programming in C++, Data Structures & Algorithms, and Cybersecurity fundamentals."
   },
   {
-   "when": "2026",
+   "when": "12/2026",
+   "title": "HuffmanCompressor — Lossless File Compressor",
+   "org": "DSA & Systems Project",
+   "where": "C++17 · Qt 6 · CMake · 10 CTest Suites",
+   "desc": "Built a lossless file compression suite around a custom array-backed Min-Heap, Huffman tree DFS coder, MSB-first bit-level .huf serialization, interactive Qt 6 GUI, and 10 passing CTest unit/round-trip/GUI smoke tests.",
+   "url": "https://github.com/M-Abdullah98/HuffmanCompressor"
+  },
+  {
+   "when": "10/2026",
    "title": "Digital Twin Lab — Qt 6 Simulator",
    "org": "OOP Engineering Project",
    "where": "C++17 · Qt 6 · CMake",
@@ -567,6 +684,10 @@
   {
    "label": "GitHub",
    "url": "https://github.com/M-Abdullah98"
+  },
+  {
+   "label": "HuffmanCompressor",
+   "url": "https://github.com/M-Abdullah98/HuffmanCompressor"
   },
   {
    "label": "Digital Twin Lab",

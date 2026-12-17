@@ -1,3 +1,193 @@
+#pragma once
+#include <QSettings>
+#include <QString>
+// The choices the Settings page owns, in one place.
+//
+// The page writes these keys and the compress and decompress pages read them.
+// Keeping the names and the meaning of the numbers here is what stops the page
+// that writes a setting and the code that reads it from drifting apart, which
+// would leave a switch on screen that changes nothing.
+namespace AppSettings {
+inline const char* const kOrganisation = "HuffmanCompressor";
+inline const char* const kApplication = "HuffmanCompressor";
+// What happens when the chosen output name is already taken.
+enum class Collision { Ask = 0, Rename = 1, Overwrite = 2 };
+// Empty means "next to the file being read".
+inline QString outputDirectory() {
+    QSettings settings(kOrganisation, kApplication);
+    return settings.value("outputDirectory").toString();
+}
+inline void setOutputDirectory(const QString& directory) {
+    QSettings settings(kOrganisation, kApplication);
+    settings.setValue("outputDirectory", directory);
+}
+inline Collision collisionPolicy() {
+    QSettings settings(kOrganisation, kApplication);
+    return static_cast<Collision>(settings.value("collisionPolicy", 0).toInt());
+}
+inline void setCollisionPolicy(Collision policy) {
+    QSettings settings(kOrganisation, kApplication);
+    settings.setValue("collisionPolicy", static_cast<int>(policy));
+}
+// True stops a batch queue at the first file that fails.
+inline bool stopBatchOnError() {
+    QSettings settings(kOrganisation, kApplication);
+    return settings.value("stopBatchOnError", false).toBool();
+}
+inline void setStopBatchOnError(bool stop) {
+    QSettings settings(kOrganisation, kApplication);
+    settings.setValue("stopBatchOnError", stop);
+}
+}  // namespace AppSettings
+#include "Logo.h"
+#include <QColor>
+#include <QLinearGradient>
+#include <QPainter>
+#include <QPen>
+#include <QPointF>
+#include <QPixmap>
+#include <QRectF>
+namespace {
+void paintMark(QPainter& painter, const QRectF& box) {
+    const qreal s = box.width();
+    const QPointF origin = box.topLeft();
+    // Brand colours, not palette colours: a logo keeps its own blue in light
+    // mode as well as dark.
+    QLinearGradient gradient(origin, origin + QPointF(s, s));
+    gradient.setColorAt(0.0, QColor("#74bcf7"));
+    gradient.setColorAt(0.55, QColor("#3f92e6"));
+    gradient.setColorAt(1.0, QColor("#1f5fa8"));
+    painter.setPen(Qt::NoPen);
+    painter.setBrush(gradient);
+    painter.drawRoundedRect(QRectF(origin, QSizeF(s, s)), s * 0.27, s * 0.27);
+    const QPointF root(origin.x() + s * 0.50, origin.y() + s * 0.26);
+    const QPointF left(origin.x() + s * 0.25, origin.y() + s * 0.74);
+    const QPointF right(origin.x() + s * 0.75, origin.y() + s * 0.74);
+    QPen pen(QColor("#ffffff"));
+    pen.setWidthF(s * 0.062);
+    pen.setCapStyle(Qt::RoundCap);
+    painter.setPen(pen);
+    painter.setBrush(Qt::NoBrush);
+    painter.drawLine(root, left);
+    painter.drawLine(root, right);
+    painter.setPen(Qt::NoPen);
+    painter.setBrush(QColor("#ffffff"));
+    painter.drawEllipse(root, s * 0.082, s * 0.082);
+    painter.drawEllipse(left, s * 0.076, s * 0.076);
+    painter.drawEllipse(right, s * 0.076, s * 0.076);
+}
+QPixmap markPixmap(int size) {
+    QPixmap canvas(size, size);
+    canvas.fill(Qt::transparent);
+    QPainter painter(&canvas);
+    painter.setRenderHint(QPainter::Antialiasing, true);
+    // A sliver of padding so the rounded corners do not touch the edge.
+    const qreal pad = size * 0.03;
+    paintMark(painter, QRectF(pad, pad, size - 2 * pad, size - 2 * pad));
+    painter.end();
+    return canvas;
+}
+}  // namespace
+namespace Logo {
+QIcon icon() {
+    QIcon result;
+    for (int size : {16, 24, 32, 48, 64, 128, 256}) {
+        result.addPixmap(markPixmap(size));
+    }
+    return result;
+}
+Widget::Widget(int size, QWidget* parent) : QWidget(parent) {
+    setFixedSize(size, size);
+}
+void Widget::paintEvent(QPaintEvent*) {
+    QPainter painter(this);
+    painter.setRenderHint(QPainter::Antialiasing, true);
+    paintMark(painter, QRectF(0, 0, width(), height()));
+#pragma once
+#include <QIcon>
+#include <QWidget>
+// The application mark: a blue chip with a small Huffman tree on it, root at the
+// top and two branches down to the leaves. It is drawn in code instead of being
+// shipped as a .png, so there is one source of truth and it stays sharp at every
+// icon size.
+namespace Logo {
+QIcon icon();
+// The same mark as a widget, for the top bar.
+class Widget : public QWidget {
+public:
+    explicit Widget(int size, QWidget* parent = nullptr);
+protected:
+    void paintEvent(QPaintEvent* event) override;
+};
+}  // namespace Logo
+#pragma once
+#include <QMainWindow>
+#include <QString>
+#include <QStringList>
+#include "Theme.h"
+class QLabel;
+class QPushButton;
+class QStackedWidget;
+class QWidget;
+class ArchiveInspectorPage;
+class CodeExplorerPage;
+class CompressPage;
+class DashboardPage;
+class DecompressPage;
+class HistoryPage;
+class SettingsPage;
+class Sidebar;
+// The window shell.
+//
+// A collapsible sidebar on the left carries the logo, the seven screens and the
+// theme switch; the pages fill the rest of the window. The whole window is one
+// drop target: one dropped .huf opens Decompress, anything else opens Compress. The
+// strip along the bottom holds the last run's numbers and keeps them while the
+// pages are switched, because those numbers are what people come back to read.
+class MainWindow : public QMainWindow {
+    Q_OBJECT
+public:
+    explicit MainWindow(QWidget* parent = nullptr);
+protected:
+    void dragEnterEvent(QDragEnterEvent* event) override;
+    void dragLeaveEvent(QDragLeaveEvent* event) override;
+    void dropEvent(QDropEvent* event) override;
+    void resizeEvent(QResizeEvent* event) override;
+private:
+    void goTo(int index);
+    void showPage(int index);
+    void toggleTheme();
+    void updateThemeButton();
+    void setStatus(const QString& chip, const QString& detail, const QString& metric,
+                   const QString& state);
+    void showOverlay(const QStringList& files);
+    void resizeOverlay();
+    void routeDrop(const QStringList& files);
+    void onSampleRequested(const QString& path);
+    void openOutputFolder();
+    void onCompressed();
+    void onDecompressed();
+    Sidebar* sidebar_;
+    QWidget* workspace_;
+    QStackedWidget* stack_;
+    QLabel* overlay_;
+    QLabel* statusChip_;
+    QLabel* detailLabel_;
+    QLabel* metricChip_;
+    QPushButton* inspectButton_;
+    QPushButton* openFolderButton_;
+    // Where the last successful compress wrote. Both strip shortcuts point at
+    // it, so it is remembered here rather than read back out of a page.
+    QString lastOutputPath_;
+    DashboardPage* dashboardPage_;
+    CompressPage* compressPage_;
+    DecompressPage* decompressPage_;
+    ArchiveInspectorPage* inspectorPage_;
+    CodeExplorerPage* explorerPage_;
+    HistoryPage* historyPage_;
+    SettingsPage* settingsPage_;
+    Theme::Mode mode_;
+};
 #include "Source\Battery.h"
 // FIX: Use forward-slash paths (cross-platform). Backslash paths break on Linux/macOS.
 Battery::Battery(float cap, float level, float rate, float health)
@@ -161,93 +351,3 @@ public:
     bool       operator==(const Coordinate& other) const; // equality
 };
 #endif // COORDINATE_H
-#ifndef TELEMETRYDATA_H
-#define TELEMETRYDATA_H
-#include <string>
-// FIX: Removed <iostream> from header — only needed in the .cpp.
-// FIX: Removed 'using namespace std;' from header.
-class TelemetryData {
-private:
-    float       temperature;
-    float       pressure;
-    float       humidity;
-    float       signalStrength;
-    std::string timestamp;
-    std::string deviceID;
-public:
-    // FIX: string parameters passed by const-reference to avoid unnecessary copies.
-    explicit TelemetryData(float temp   = 0.0f,
-                           float pres   = 0.0f,
-                           float hum    = 0.0f,
-                           float signal = 100.0f,
-                           const std::string& time = "N/A",
-                           const std::string& id   = "Unknown");
-    void resetTelemetry();
-    void updateReading(float temp, float pres, float hum, float signal,
-                       const std::string& time, const std::string& id);
-    void displayTelemetry() const;
-    bool isSignalWeak()     const;
-    // Operator Overloads
-    TelemetryData operator+(const TelemetryData& other) const;  // average readings
-    bool          operator==(const TelemetryData& other) const; // compare readings
-    bool          operator>(const TelemetryData& other)  const; // compare signal
-};
-#endif // TELEMETRYDATA_H
-#include "Source\TelemetryData.h"
-#include <iostream>
-#include <cmath>  // std::fabs
-TelemetryData::TelemetryData(float temp, float pres, float hum,
-                             float signal,
-                             const std::string& time,
-                             const std::string& id)
-    : temperature(temp), pressure(pres), humidity(hum),
-      signalStrength(signal), timestamp(time), deviceID(id) {}
-void TelemetryData::resetTelemetry() {
-    temperature = pressure = humidity = 0.0f;
-    signalStrength = 100.0f;
-    timestamp = "N/A";
-    deviceID  = "Unknown";
-}
-void TelemetryData::updateReading(float temp, float pres, float hum,
-                                  float signal,
-                                  const std::string& time,
-                                  const std::string& id) {
-    temperature    = temp;
-    pressure       = pres;
-    humidity       = hum;
-    signalStrength = signal;
-    timestamp      = time;
-    deviceID       = id;
-}
-void TelemetryData::displayTelemetry() const {
-    std::cout << "Device: "          << deviceID       << " | Time: " << timestamp << "\n"
-              << "Temperature: "     << temperature     << " °C\n"
-              << "Pressure: "        << pressure        << " Pa\n"
-              << "Humidity: "        << humidity        << " %\n"
-              << "Signal Strength: " << signalStrength  << " %\n";
-}
-bool TelemetryData::isSignalWeak() const {
-    return signalStrength < 30.0f;  // threshold at 30 %
-}
-// ── Operator Overloads ────────────────────────────────────────────────────────
-TelemetryData TelemetryData::operator+(const TelemetryData& other) const {
-    // Semantics: average of both readings (documented intent).
-    return TelemetryData(
-        (temperature    + other.temperature)    / 2.0f,
-        (pressure       + other.pressure)       / 2.0f,
-        (humidity       + other.humidity)       / 2.0f,
-        (signalStrength + other.signalStrength) / 2.0f,
-        timestamp, deviceID
-    );
-}
-bool TelemetryData::operator==(const TelemetryData& other) const {
-    // FIX: Use epsilon comparison for all float members.
-    const float eps = 1e-4f;
-    return (std::fabs(temperature    - other.temperature)    < eps) &&
-           (std::fabs(pressure       - other.pressure)       < eps) &&
-           (std::fabs(humidity       - other.humidity)       < eps) &&
-           (std::fabs(signalStrength - other.signalStrength) < eps);
-}
-bool TelemetryData::operator>(const TelemetryData& other) const {
-    return signalStrength > other.signalStrength;
-}

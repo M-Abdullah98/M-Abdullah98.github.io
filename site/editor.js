@@ -306,21 +306,25 @@ function room(used) {
 
 function projectSpec(project) {
   const { share, note } = starShare(project.stars || 0);
+  const countEntries = Object.entries(project.counts || {});
   const out = [
     { segments: [[project.repo, "md-h md-h1"]] },
     ...(project.description ? [{ segments: [project.description], className: "t-dim" }] : []),
     { segments: [" "] },
     ...(project.stars ? [fact("stars", project.stars, ["  ", ...gauge(share / 100, 17 + note.length), ...(note ? [[note, "t-dim"]] : [])])] : []),
     ...(project.forks ? [fact("forks", project.forks)] : []),
-    fact("modules", 7, [["  Primitives · Domain · Engine · Controllers · Exceptions · Qt 6 GUI · DataManager", "t-dim"]]),
+    ...countEntries.map(([name, value], idx) => fact(name, value, idx === 0 && project.note ? [["  " + project.note, "t-dim"]] : [])),
     fact("files", project.files),
-    fact("commits", project.commits),
-    ...Object.entries(project.counts || {}).map(([name, value]) => fact(name, value)),
+    ...(project.commits ? [fact("commits", project.commits)] : []),
     { segments: [[pad("lang"), "t-key"], [project.language || "—", "md-code"], ...(project.license ? [["  " + project.license, "t-dim"]] : [])] },
     ...(project.stack?.length ? [{ segments: [[pad("stack"), "t-key"], [project.stack.join(" · "), "md-code"]] }] : []),
     { segments: [[pad("since"), "t-key"], project.created || "—", ["  pushed ", "t-dim"], project.pushed || "—"] },
   ];
   const url = project.url;
+  const extraLinks = (project.links || []).map((l) => ({
+    cmd: `open ${l.label}`,
+    link: { text: l.label, href: l.url },
+  }));
   return {
     cwd: `~/P/${project.repo}`,
     branch: project.branch || "main",
@@ -329,6 +333,7 @@ function projectSpec(project) {
       { cmd: `fetch ${project.repo}`, out },
       { cmd: "ls shots/", viewer: true },
       { cmd: `open ${url.replace(/^https:\/\//, "")}`, link: { text: url.replace(/^https:\/\//, ""), href: url } },
+      ...extraLinks,
     ],
   };
 }
@@ -359,7 +364,7 @@ function aboutSpec() {
       {
         cmd: `fetch ${about.name}`,
         out: [
-          fact("repos", snapshot.stars.repositoryCount, [["  Digital-Twin-Lab-Qt6-simulator (C++17 / Qt 6)", "t-dim"]]),
+          fact("repos", snapshot.stars.repositoryCount, [["  HuffmanCompressor · Digital-Twin-Lab · Portfolio", "t-dim"]]),
           fact("certs", 14, [["  Google · UMich · Codio · ADBI · Kaggle", "t-dim"]]),
           fact("semester", 3, [["  BS Computer Science · NUST Balochistan Campus", "t-dim"]]),
           fact("contribs", snapshot.contributions.total, [[`  ${snapshot.contributions.from} → ${snapshot.contributions.to}`, "t-dim"]]),
@@ -720,7 +725,8 @@ function textOf(entry) {
 function barView(entry) {
   if (entry.kind === "project") {
     const p = entry.data;
-    return [["LANG", p.language || "C++"], ["FILES", fmt(p.files ?? 42)], ["MODULES", "7"]];
+    const extra = Object.entries(p.counts || {})[0];
+    return [["LANG", p.language || "C++"], ["FILES", fmt(p.files ?? 0)], extra ? [extra[0].toUpperCase(), fmt(extra[1])] : ["COMMITS", fmt(p.commits ?? 0)]];
   }
   if (entry.kind === "certs") return [["CERTS", "14"], ["ISSUERS", "5"], ["TRACKS", "3"]];
   if (entry.kind === "themes") return [["THEMES", String(themes.length)], ["BUILT-IN", String(themes.filter((theme) => theme.included).length)]];
