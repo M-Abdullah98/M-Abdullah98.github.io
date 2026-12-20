@@ -69,19 +69,19 @@
       "desc": "C++17 & Qt 6 lossless file compressor using Huffman coding, a custom Min-Heap, bit-level .huf serialization, and an interactive GUI.",
       "long": "Built from scratch around a 256-bucket frequency counter, deterministic array-backed MinHeap with insertion-order tie-breaking, prefix-free HuffmanTree with DFS code generation, custom HUF binary headers, and strict MSB-first BitWriter/BitReader serialization. Ships with a multi-page Qt 6 GUI (Dashboard, Compress/Decompress, QGraphicsView Code Explorer, Archive Inspector, History) and 10 passing CTest unit, randomised round-trip, archive validation, and GUI smoke test suites.",
       "githubRepo": "M-Abdullah98/HuffmanCompressor",
-      "files": 73,
+      "files": 75,
       "license": "MIT",
-      "created": "2026-12-17",
-      "pushed": "2026-12-17",
+      "created": "2026-12-20",
+      "pushed": "2026-12-20",
       "counts": {
         "tests": 10
       },
-      "note": "10/10 CTest suites passing · MIT · includes demo video & PDF report",
+      "note": "10/10 CTest suites passing · MIT · includes demo video, proposal & PDF report",
       "shots": [
         {
           "file": "shots/huffman-dashboard.png",
           "label": "dashboard-overview.png",
-          "alt": "Huffman Suite Qt 6 Overview Dashboard showing compression mix, savings, and pipeline metrics"
+          "alt": "Huffman Suite Qt 6 Overview Dashboard showing compression mix, 58.9% average saving, and pipeline metrics"
         },
         {
           "file": "shots/huffman-dashboard.png",
@@ -89,22 +89,22 @@
           "alt": "HuffmanCompressor Qt 6 interactive demo walkthrough",
           "kind": "film",
           "video": "shots/huffman-demo.mp4",
-          "duration": 14.38
+          "duration": 19.13
         },
         {
           "file": "shots/huffman-compress.png",
           "label": "compress-view.png",
-          "alt": "Huffman Suite Compress view with byte frequency table and prefix-free codes"
-        },
-        {
-          "file": "shots/huffman-archive-inspector.png",
-          "label": "code-explorer-tree.png",
-          "alt": "Huffman Suite Code Explorer with interactive QGraphicsView Huffman binary tree"
+          "alt": "Huffman Suite Compress view showing lossless .huf compression ratio and space saved"
         },
         {
           "file": "shots/huffman-code-explorer.png",
+          "label": "code-explorer-tree.png",
+          "alt": "Huffman Suite Code Explorer with byte frequency table and interactive QGraphicsView Huffman binary tree"
+        },
+        {
+          "file": "shots/huffman-archive-inspector.png",
           "label": "archive-inspector.png",
-          "alt": "Huffman Suite Archive Inspector auditing .huf headers and Shannon entropy"
+          "alt": "Huffman Suite Archive Inspector auditing HUF1 headers, Shannon entropy, and symbol table"
         }
       ],
       "stack": [
@@ -117,6 +117,10 @@
       ],
       "url": "https://github.com/M-Abdullah98/HuffmanCompressor",
       "links": [
+        {
+          "label": "proposal.pdf",
+          "url": "https://github.com/M-Abdullah98/HuffmanCompressor/blob/main/deliverables/HuffmanCompressor_Proposal.pdf"
+        },
         {
           "label": "report.pdf",
           "url": "https://github.com/M-Abdullah98/HuffmanCompressor/blob/main/deliverables/HuffmanCompressor_Report.pdf"
